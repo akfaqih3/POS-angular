@@ -9,5 +9,5 @@ export const PAGES_ROUTES = {
 
 
 export const AUTH_ROUTES = {
-    LOGIN:`${PAGES_ROUTES.AUTH}/login`,
+    LOGIN:'login',
 } as const;

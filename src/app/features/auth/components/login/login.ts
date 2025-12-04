@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal, Signal } from '@angular/core';
 import { FormControl, FormsModule, NgModel, ReactiveFormsModule } from '@angular/forms';
 import { email } from '@angular/forms/signals';
 import { LoginService } from '../../services/login.service';
@@ -18,11 +18,16 @@ export class Login {
   email: FormControl = new FormControl('');
   password: FormControl = new FormControl('');
 
+  isloading = signal<boolean>(false);
+
   submit():void{
+    this.isloading.set(true);
     this.LoginService.login(
       this.email.value,
       this.password.value
     );
+    this.isloading.set(false);
+    
   }
 
 }
