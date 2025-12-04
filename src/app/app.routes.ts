@@ -18,8 +18,8 @@ export const routes: Routes = [
         canActivate:[guestGuard],
     },
 
-    // {
-    //     path: '**',
-    //     redirectTo: PAGES_ROUTES.DASHBOARD
-    // }
+    {
+        path: '**',
+        redirectTo: PAGES_ROUTES.DASHBOARD
+    }
 ];
