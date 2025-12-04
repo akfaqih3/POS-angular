@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { CanActivateFn } from '@angular/router';
 
-import { loginGuard } from './login-guard';
+import { loginGuard } from './login.guard';
 
 describe('guardLoginGuard', () => {
   const executeGuard: CanActivateFn = (...guardParameters) => 

@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { AUTH_KEYS } from '../../core/constants';
 
 @Injectable({
   providedIn: 'root',
@@ -6,7 +7,7 @@ import { Injectable } from '@angular/core';
 export class AuthService {
 
   isAtuhentacted(): boolean{
-    return !!localStorage.getItem("auth_token");
+    return !!localStorage.getItem(AUTH_KEYS.ACCESS_TOKEN);
   }
   
 }

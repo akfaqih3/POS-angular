@@ -1,11 +1,28 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { FormControl, FormsModule, NgModel, ReactiveFormsModule } from '@angular/forms';
+import { email } from '@angular/forms/signals';
+import { LoginService } from '../../services/login.service';
+import { AuthService } from '../../../../shared/service/auth.service';
+
 
 @Component({
   selector: 'app-login',
-  imports: [],
+  imports: [FormsModule,ReactiveFormsModule],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
 export class Login {
+   
+  LoginService: LoginService = inject(LoginService);
+
+  email: FormControl = new FormControl('');
+  password: FormControl = new FormControl('');
+
+  submit():void{
+    this.LoginService.login(
+      this.email.value,
+      this.password.value
+    );
+  }
 
 }
